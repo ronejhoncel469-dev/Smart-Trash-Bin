@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firmware-tests:
+    name: Firmware host tests (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [vision-node, main-controller]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -U platformio
+      - name: Unit tests (native)
+        working-directory: firmware/${{ matrix.project }}
+        run: pio test -e native
+
+  firmware-build:
+    name: Firmware build (${{ matrix.env }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: main-controller
+            env: esp32dev
+          - project: vision-node
+            env: s3cam_stub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ matrix.env }}-${{ hashFiles(format('firmware/{0}/platformio.ini', matrix.project)) }}
+      - run: pip install -U platformio
+      - working-directory: firmware/${{ matrix.project }}
+        run: pio run -e ${{ matrix.env }}
+
+  tools:
+    name: Simulators
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: uart-sim tests
+        working-directory: tools/uart-sim
+        run: |
+          pip install -r requirements.txt
+          python -m unittest -v
+      - name: device-sim tests
+        working-directory: tools/device-sim
+        run: npm test
+
+  web:
+    name: Web (lint, types, tests, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+      DEVICE_KEY_PEPPER: dev-pepper-local-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Unit, API and SQL tests (PGlite)
+        run: npm test
+      - run: npm run build
+      - name: Playwright smoke test
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
