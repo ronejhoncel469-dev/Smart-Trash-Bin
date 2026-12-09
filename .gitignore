@@ -37,3 +37,6 @@ Thumbs.db
 # Simulator state (seq counters)
 .sim-state.json
 .uart-sim-state.json
+
+# Vercel CLI link
+.vercel
