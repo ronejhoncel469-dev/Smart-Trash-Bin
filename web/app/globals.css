@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plastic: #2563eb;
+  --color-paper: #16a34a;
+  --color-metal: #ca8a04;
+  --color-unknown: #dc2626;
+  --color-brand: #0f766e;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-teal-600;
+}
