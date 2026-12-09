@@ -1,0 +1,11 @@
+{
+  "name": "sb_protocol",
+  "version": "1.0.0",
+  "description": "Smart-bin UART protocol: frame build/parse, XOR checksum, message codecs, ACK/retry tracker. Pure C++, no Arduino deps.",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": ".",
+    "includeDir": "."
+  }
+}

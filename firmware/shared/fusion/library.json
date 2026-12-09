@@ -1,0 +1,11 @@
+{
+  "name": "sb_fusion",
+  "version": "1.0.0",
+  "description": "Smart-bin decision logic: vision+inductive fusion rules, fill % math, points progress. Pure C++.",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": ".",
+    "includeDir": "."
+  }
+}
