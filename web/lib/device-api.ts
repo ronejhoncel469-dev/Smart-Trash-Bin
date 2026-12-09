@@ -21,6 +21,18 @@ async function authorise(req: Request, deviceId: string, store: DeviceStore): Pr
   return store.auth(deviceId, hashDeviceKey(key, getPepper()));
 }
 
+/** Store + key check. Configuration or database failures are logged and become a 500 JSON reply. */
+async function checkDevice(req: Request, deviceId: string): Promise<{ store: DeviceStore } | Response> {
+  try {
+    const store = await getDeviceStore();
+    if (!(await authorise(req, deviceId, store))) return json({ error: "unauthorized" }, 401);
+    return { store };
+  } catch (e) {
+    console.error("device api auth", e);
+    return json({ error: "server" }, 500);
+  }
+}
+
 /** POST handler: parse JSON, validate, check the device key, run `fn`. */
 export function devicePost<S extends z.ZodType<{ device_id: string }>>(schema: S, fn: Handler<z.infer<S>>) {
   return async (req: Request): Promise<Response> => {
@@ -36,10 +48,10 @@ export function devicePost<S extends z.ZodType<{ device_id: string }>>(schema: S
     if (!parsed.success) {
       return json({ error: "invalid", issues: parsed.error.issues.slice(0, 3).map((i) => i.path.join(".")) }, 400);
     }
-    const store = await getDeviceStore();
-    if (!(await authorise(req, parsed.data.device_id, store))) return json({ error: "unauthorized" }, 401);
+    const auth = await checkDevice(req, parsed.data.device_id);
+    if (auth instanceof Response) return auth;
     try {
-      return await fn(store, parsed.data.device_id, parsed.data);
+      return await fn(auth.store, parsed.data.device_id, parsed.data);
     } catch (e) {
       console.error("device api", e);
       return json({ error: "server" }, 500);
@@ -52,10 +64,10 @@ export function deviceGet(fn: (store: DeviceStore, deviceId: string) => Promise<
   return async (req: Request): Promise<Response> => {
     const id = new URL(req.url).searchParams.get("device_id") ?? "";
     if (!deviceIdSchema.safeParse(id).success) return json({ error: "device_id required" }, 400);
-    const store = await getDeviceStore();
-    if (!(await authorise(req, id, store))) return json({ error: "unauthorized" }, 401);
+    const auth = await checkDevice(req, id);
+    if (auth instanceof Response) return auth;
     try {
-      return await fn(store, id);
+      return await fn(auth.store, id);
     } catch (e) {
       console.error("device api", e);
       return json({ error: "server" }, 500);

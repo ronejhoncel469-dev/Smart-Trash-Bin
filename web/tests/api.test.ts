@@ -179,3 +179,17 @@ describe("other routes", () => {
     expect(res.cards.find((c: { uid: string }) => c.uid === "A0000001").role).toBe("admin");
   });
 });
+
+describe("server misconfiguration", () => {
+  it("missing pepper -> logged 500 JSON, not a crash", async () => {
+    const saved = process.env.DEVICE_KEY_PEPPER;
+    delete process.env.DEVICE_KEY_PEPPER;
+    try {
+      const r = await configGET(get("/device/config"));
+      expect(r.status).toBe(500);
+      expect(await r.json()).toEqual({ error: "server" });
+    } finally {
+      process.env.DEVICE_KEY_PEPPER = saved;
+    }
+  });
+});
