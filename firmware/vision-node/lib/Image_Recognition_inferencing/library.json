@@ -1,0 +1,13 @@
+{
+  "name": "Image_Recognition_inferencing",
+  "version": "1.0.11",
+  "description": "Edge Impulse Arduino library for Image Recognition (ESP32-S3 PlatformIO build configuration)",
+  "headers": "Image_Recognition_inferencing.h",
+  "build": {
+    "srcFilter": [
+      "+<*>",
+      "-<edge-impulse-sdk/CMSIS/DSP/Source/>",
+      "-<edge-impulse-sdk/CMSIS/NN/Source/>"
+    ]
+  }
+}
