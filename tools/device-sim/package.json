@@ -1,0 +1,12 @@
+{
+  "name": "smart-bin-device-sim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plays the vision node against the device API: events, status, alerts, locks, taps.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "sim": "node src/sim.ts",
+    "test": "node --test src/*.test.ts"
+  }
+}
