@@ -1,0 +1,7 @@
+{
+  "name": "drivers",
+  "version": "1.0.0",
+  "description": "Thin Arduino drivers for the main controller (LCD, PCF8574, INA226, HC-SR04, servos, solenoid, buzzer, RC522).",
+  "frameworks": "arduino",
+  "platforms": "espressif32"
+}
