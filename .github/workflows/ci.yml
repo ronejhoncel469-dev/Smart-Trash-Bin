@@ -73,6 +73,10 @@ jobs:
       - name: device-sim tests
         working-directory: tools/device-sim
         run: npm test
+      - name: wiring diagram matches pins.h
+        run: |
+          node tools/wiring/gen-wiring.mjs
+          git diff --exit-code docs/wiring/wiring-diagram.svg
 
   web:
     name: Web (lint, types, tests, build)

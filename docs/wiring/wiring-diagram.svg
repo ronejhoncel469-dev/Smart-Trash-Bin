@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2780" height="2200" viewBox="0 0 2780 2200" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<rect width="2780" height="2200" fill="#ffffff"/>
+<text x="40" y="52" font-size="30" font-weight="700" text-anchor="start" fill="#212529">Smart Waste Bin: wiring diagram</text>
+<text x="40" y="82" font-size="15" font-weight="400" text-anchor="start" fill="#495057">Main controller (ESP32 DevKit V1) + vision node (ESP32-S3-CAM N16R8). Logic is 3.3 V unless marked. Pins drawn by function, not header order: find each GPIO by its silkscreen number.</text>
+<text x="40" y="104" font-size="14" font-weight="400" text-anchor="start" fill="#868e96" font-style="italic">Solid boxes and every GPIO / address come from the firmware (pins.h). Dashed boxes are typical parts: confirm against your power design (docs/WIRING.md).</text>
+<rect x="20" y="125" width="2740" height="1075" rx="14" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2"/>
+<text x="36" y="151" font-size="15" font-weight="700" text-anchor="start" fill="#495057">MAIN CONTROLLER SIDE</text>
+<rect x="20" y="1270" width="1340" height="880" rx="14" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2"/>
+<text x="36" y="1296" font-size="15" font-weight="700" text-anchor="start" fill="#495057">POWER (typical parts: confirm with your power design)</text>
+<rect x="1380" y="1270" width="1380" height="690" rx="14" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.2"/>
+<text x="1396" y="1296" font-size="15" font-weight="700" text-anchor="start" fill="#495057">VISION NODE SIDE</text>
+<rect x="1150" y="170" width="300" height="980" rx="12" fill="#e7f5ff" stroke="#1864ab" stroke-width="2.4"/>
+<text x="1300" y="196" font-size="17" font-weight="700" text-anchor="middle" fill="#1864ab">MAIN CONTROLLER</text>
+<text x="1300" y="216" font-size="13" font-weight="400" text-anchor="middle" fill="#1864ab">ESP32 DevKit V1 (38-pin)</text>
+<text x="1164" y="703" font-size="12" font-weight="400" text-anchor="start" fill="#495057" font-style="italic">Spare GPIO: 15, 25, 26</text>
+<text x="1164" y="721" font-size="12" font-weight="400" text-anchor="start" fill="#495057" font-style="italic">GPIO12 must be LOW at boot</text>
+<text x="1164" y="739" font-size="12" font-weight="400" text-anchor="start" fill="#495057" font-style="italic">GPIO2 = onboard LED</text>
+<rect x="500" y="200" width="330" height="235" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<text x="665" y="405" font-size="14" font-weight="700" text-anchor="middle" fill="#212529">RC522 RFID reader (SPI)</text>
+<text x="665" y="424" font-size="12" font-weight="600" text-anchor="middle" fill="#e03131">3.3 V ONLY: never 5 V</text>
+<rect x="1146" y="236" width="8" height="8" fill="#343a40"/>
+<text x="1162" y="244.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">GPIO5  SPI CS</text>
+<polyline points="1150,240 830,240" fill="none" stroke="#7048e8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="826" y="236" width="8" height="8" fill="#343a40"/>
+<text x="818" y="244.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SDA (CS)</text>
+<rect x="1146" y="271" width="8" height="8" fill="#343a40"/>
+<text x="1162" y="279.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">GPIO18  SPI SCK</text>
+<polyline points="1150,275 830,275" fill="none" stroke="#7048e8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="826" y="271" width="8" height="8" fill="#343a40"/>
+<text x="818" y="279.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SCK</text>
+<rect x="1146" y="306" width="8" height="8" fill="#343a40"/>
+<text x="1162" y="314.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">GPIO23  SPI MOSI</text>
+<polyline points="1150,310 830,310" fill="none" stroke="#7048e8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="826" y="306" width="8" height="8" fill="#343a40"/>
+<text x="818" y="314.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">MOSI</text>
+<rect x="1146" y="341" width="8" height="8" fill="#343a40"/>
+<text x="1162" y="349.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">GPIO19  SPI MISO</text>
+<polyline points="1150,345 830,345" fill="none" stroke="#7048e8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="826" y="341" width="8" height="8" fill="#343a40"/>
+<text x="818" y="349.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">MISO</text>
+<rect x="826" y="376" width="8" height="8" fill="#343a40"/>
+<text x="818" y="384.5" font-size="12" font-weight="400" text-anchor="end" fill="#868e96">IRQ (not connected)</text>
+<rect x="496" y="246" width="8" height="8" fill="#343a40"/>
+<text x="512" y="254.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">3.3V</text>
+<polyline points="500,250 470,250" fill="none" stroke="#f08c00" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="387.4" y="239" width="82.60000000000001" height="22" rx="11" fill="#f08c00" fill-opacity="0.12" stroke="#f08c00" stroke-width="1.4"/>
+<text x="428.7" y="254.5" font-size="12" font-weight="600" text-anchor="middle" fill="#f08c00">+3V3_MAIN</text>
+<rect x="496" y="286" width="8" height="8" fill="#343a40"/>
+<text x="512" y="294.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">RST</text>
+<polyline points="500,290 470,290" fill="none" stroke="#f08c00" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="387.4" y="279" width="82.60000000000001" height="22" rx="11" fill="#f08c00" fill-opacity="0.12" stroke="#f08c00" stroke-width="1.4"/>
+<text x="428.7" y="294.5" font-size="12" font-weight="600" text-anchor="middle" fill="#f08c00">+3V3_MAIN</text>
+<rect x="496" y="326" width="8" height="8" fill="#343a40"/>
+<text x="512" y="334.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">GND</text>
+<polyline points="500,330 480,330" fill="none" stroke="#212529" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="480,330 480,340" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M469 340h22M473 345h14M477 350h6" stroke="#212529" stroke-width="2"/>
+<rect x="1146" y="436" width="8" height="8" fill="#343a40"/>
+<text x="1162" y="444.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">GPIO21  I2C SDA</text>
+<rect x="1146" y="471" width="8" height="8" fill="#343a40"/>
+<text x="1162" y="479.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">GPIO22  I2C SCL</text>
+<polyline points="1150,440 1000,440 1000,1020" fill="none" stroke="#1c7ed6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1150,475 1040,475 1040,1060" fill="none" stroke="#2b8a3e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1000" cy="440" r="4.5" fill="#1c7ed6"/>
+<circle cx="1040" cy="475" r="4.5" fill="#2b8a3e"/>
+<text x="992" y="500" font-size="12" font-weight="700" text-anchor="end" fill="#1c7ed6">SDA</text>
+<text x="1048" y="500" font-size="12" font-weight="700" text-anchor="start" fill="#2b8a3e">SCL</text>
+<text x="1048" y="516" font-size="11" font-weight="400" text-anchor="start" fill="#495057">I2C bus 3.3 V</text>
+<text x="1048" y="531" font-size="11" font-weight="400" text-anchor="start" fill="#495057">4.7 kΩ pull-ups</text>
+<text x="1048" y="546" font-size="11" font-weight="400" text-anchor="start" fill="#495057">(usually on modules)</text>
+<rect x="560" y="510" width="270" height="255" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<text x="650" y="535" font-size="14" font-weight="700" text-anchor="middle" fill="#212529">PCF8574 I/O expander</text>
+<text x="650" y="553" font-size="12" font-weight="400" text-anchor="middle" fill="#212529">addr 0x20: A0-A2 → GND</text>
+<text x="650" y="571" font-size="12" font-weight="400" text-anchor="middle" fill="#212529">VCC +3V3_MAIN, GND</text>
+<text x="650" y="589" font-size="11" font-weight="400" text-anchor="middle" fill="#868e96">(PCF8574A would be 0x38)</text>
+<polyline points="1000,620 830,620" fill="none" stroke="#1c7ed6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1000" cy="620" r="4.5" fill="#1c7ed6"/>
+<rect x="826" y="616" width="8" height="8" fill="#343a40"/>
+<polyline points="1040,655 830,655" fill="none" stroke="#2b8a3e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1040" cy="655" r="4.5" fill="#2b8a3e"/>
+<rect x="826" y="651" width="8" height="8" fill="#343a40"/>
+<text x="818" y="624.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SDA</text>
+<text x="818" y="659.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SCL</text>
+<rect x="556" y="596" width="8" height="8" fill="#343a40"/>
+<text x="570" y="604.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">P0</text>
+<polyline points="560,600 440,600" fill="none" stroke="#495057" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426 592L440 600L426 608Z" fill="#fa5252" stroke="#343a40" stroke-width="1.3"/><path d="M440 592V608" stroke="#343a40" stroke-width="2"/>
+<polyline points="426,600 410,600" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="595" width="38" height="10" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.3"/>
+<text x="391" y="604" font-size="9.5" font-weight="400" text-anchor="middle" fill="#212529">220 Ω</text>
+<polyline points="372,600 352,600" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346" y="604.5" font-size="12" font-weight="400" text-anchor="end" fill="#212529">FULL plastic</text>
+<rect x="556" y="616" width="8" height="8" fill="#343a40"/>
+<text x="570" y="624.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">P1</text>
+<polyline points="560,620 440,620" fill="none" stroke="#495057" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426 612L440 620L426 628Z" fill="#fa5252" stroke="#343a40" stroke-width="1.3"/><path d="M440 612V628" stroke="#343a40" stroke-width="2"/>
+<polyline points="426,620 410,620" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="615" width="38" height="10" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.3"/>
+<text x="391" y="624" font-size="9.5" font-weight="400" text-anchor="middle" fill="#212529">220 Ω</text>
+<polyline points="372,620 352,620" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346" y="624.5" font-size="12" font-weight="400" text-anchor="end" fill="#212529">FULL paper</text>
+<rect x="556" y="636" width="8" height="8" fill="#343a40"/>
+<text x="570" y="644.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">P2</text>
+<polyline points="560,640 440,640" fill="none" stroke="#495057" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426 632L440 640L426 648Z" fill="#fa5252" stroke="#343a40" stroke-width="1.3"/><path d="M440 632V648" stroke="#343a40" stroke-width="2"/>
+<polyline points="426,640 410,640" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="635" width="38" height="10" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.3"/>
+<text x="391" y="644" font-size="9.5" font-weight="400" text-anchor="middle" fill="#212529">220 Ω</text>
+<polyline points="372,640 352,640" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346" y="644.5" font-size="12" font-weight="400" text-anchor="end" fill="#212529">FULL metal</text>
+<rect x="556" y="656" width="8" height="8" fill="#343a40"/>
+<text x="570" y="664.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">P3</text>
+<polyline points="560,660 440,660" fill="none" stroke="#495057" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426 652L440 660L426 668Z" fill="#fa5252" stroke="#343a40" stroke-width="1.3"/><path d="M440 652V668" stroke="#343a40" stroke-width="2"/>
+<polyline points="426,660 410,660" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="655" width="38" height="10" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.3"/>
+<text x="391" y="664" font-size="9.5" font-weight="400" text-anchor="middle" fill="#212529">220 Ω</text>
+<polyline points="372,660 352,660" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346" y="664.5" font-size="12" font-weight="400" text-anchor="end" fill="#212529">FULL unknown</text>
+<rect x="556" y="680" width="8" height="8" fill="#343a40"/>
+<text x="570" y="688.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">P4</text>
+<polyline points="560,684 440,684" fill="none" stroke="#495057" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426 676L440 684L426 692Z" fill="#fa5252" stroke="#343a40" stroke-width="1.3"/><path d="M440 676V692" stroke="#343a40" stroke-width="2"/>
+<polyline points="426,684 410,684" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="679" width="38" height="10" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.3"/>
+<text x="391" y="688" font-size="9.5" font-weight="400" text-anchor="middle" fill="#212529">220 Ω</text>
+<polyline points="372,684 352,684" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346" y="688.5" font-size="12" font-weight="400" text-anchor="end" fill="#212529">RGB red</text>
+<rect x="556" y="700" width="8" height="8" fill="#343a40"/>
+<text x="570" y="708.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">P5</text>
+<polyline points="560,704 440,704" fill="none" stroke="#495057" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426 696L440 704L426 712Z" fill="#40c057" stroke="#343a40" stroke-width="1.3"/><path d="M440 696V712" stroke="#343a40" stroke-width="2"/>
+<polyline points="426,704 410,704" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="699" width="38" height="10" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.3"/>
+<text x="391" y="708" font-size="9.5" font-weight="400" text-anchor="middle" fill="#212529">47 Ω</text>
+<polyline points="372,704 352,704" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346" y="708.5" font-size="12" font-weight="400" text-anchor="end" fill="#212529">RGB green</text>
+<rect x="556" y="720" width="8" height="8" fill="#343a40"/>
+<text x="570" y="728.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">P6</text>
+<polyline points="560,724 440,724" fill="none" stroke="#495057" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426 716L440 724L426 732Z" fill="#4c6ef5" stroke="#343a40" stroke-width="1.3"/><path d="M440 716V732" stroke="#343a40" stroke-width="2"/>
+<polyline points="426,724 410,724" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="719" width="38" height="10" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.3"/>
+<text x="391" y="728" font-size="9.5" font-weight="400" text-anchor="middle" fill="#212529">47 Ω</text>
+<polyline points="372,724 352,724" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="346" y="728.5" font-size="12" font-weight="400" text-anchor="end" fill="#212529">RGB blue</text>
+<text x="352" y="586" font-size="11" font-weight="400" text-anchor="end" fill="#f08c00">anode side</text>
+<path d="M352 600V748" stroke="#f08c00" stroke-width="1.8"/>
+<polyline points="352,748 352,762" fill="none" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="269.4" y="763" width="82.60000000000001" height="22" rx="11" fill="#f08c00" fill-opacity="0.12" stroke="#f08c00" stroke-width="1.4"/>
+<text x="310.7" y="778.5" font-size="12" font-weight="600" text-anchor="middle" fill="#f08c00">+3V3_MAIN</text>
+<text x="40" y="600" font-size="12" font-weight="600" text-anchor="start" fill="#495057">LED panel (active-LOW:</text>
+<text x="40" y="616" font-size="12" font-weight="600" text-anchor="start" fill="#495057">PCF pin sinks current)</text>
+<text x="40" y="640" font-size="12" font-weight="400" text-anchor="start" fill="#495057">RGB: common anode</text>
+<text x="40" y="656" font-size="12" font-weight="400" text-anchor="start" fill="#495057">to +3V3_MAIN</text>
+<rect x="556" y="746" width="8" height="8" fill="#343a40"/>
+<text x="570" y="754.5" font-size="11.5" font-weight="400" text-anchor="start" fill="#868e96">P7 spare</text>
+<rect x="560" y="790" width="270" height="85" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<text x="575" y="812" font-size="13.5" font-weight="700" text-anchor="start" fill="#212529">INA226 #1 LOAD  addr 0x40</text>
+<text x="575" y="831" font-size="11.5" font-weight="400" text-anchor="start" fill="#212529">A0 → GND, A1 → GND, VCC +3V3_MAIN</text>
+<text x="575" y="849" font-size="11.5" font-weight="400" text-anchor="start" fill="#868e96">IN+/IN−/VBUS: see POWER</text>
+<text x="575" y="866" font-size="11.5" font-weight="400" text-anchor="start" fill="#868e96">(battery voltage + load current)</text>
+<polyline points="1000,815 830,815" fill="none" stroke="#1c7ed6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1000" cy="815" r="4.5" fill="#1c7ed6"/>
+<rect x="826" y="811" width="8" height="8" fill="#343a40"/>
+<polyline points="1040,845 830,845" fill="none" stroke="#2b8a3e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1040" cy="845" r="4.5" fill="#2b8a3e"/>
+<rect x="826" y="841" width="8" height="8" fill="#343a40"/>
+<text x="818" y="819.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SDA</text>
+<text x="818" y="849.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SCL</text>
+<rect x="560" y="890" width="270" height="85" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<text x="575" y="912" font-size="13.5" font-weight="700" text-anchor="start" fill="#212529">INA226 #2 SOLAR  addr 0x41</text>
+<text x="575" y="931" font-size="11.5" font-weight="400" text-anchor="start" fill="#212529">A0 → VS (+3V3), A1 → GND</text>
+<text x="575" y="949" font-size="11.5" font-weight="400" text-anchor="start" fill="#868e96">IN+/IN−: see POWER</text>
+<text x="575" y="966" font-size="11.5" font-weight="400" text-anchor="start" fill="#868e96">(solar charge current)</text>
+<polyline points="1000,915 830,915" fill="none" stroke="#1c7ed6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1000" cy="915" r="4.5" fill="#1c7ed6"/>
+<rect x="826" y="911" width="8" height="8" fill="#343a40"/>
+<polyline points="1040,945 830,945" fill="none" stroke="#2b8a3e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1040" cy="945" r="4.5" fill="#2b8a3e"/>
+<rect x="826" y="941" width="8" height="8" fill="#343a40"/>
+<text x="818" y="919.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SDA</text>
+<text x="818" y="949.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SCL</text>
+<rect x="660" y="990" width="170" height="95" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="745" y="1010" font-size="12.5" font-weight="700" text-anchor="middle" fill="#212529">BSS138 level shifter</text>
+<text x="745" y="1045" font-size="11.5" font-weight="400" text-anchor="middle" fill="#f08c00">LV +3V3_MAIN</text>
+<text x="745" y="1063" font-size="11.5" font-weight="400" text-anchor="middle" fill="#e03131">HV +5V_LOGIC</text>
+<polyline points="1000,1020 830,1020" fill="none" stroke="#1c7ed6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1000" cy="1020" r="4.5" fill="#1c7ed6"/>
+<rect x="826" y="1016" width="8" height="8" fill="#343a40"/>
+<polyline points="1040,1060 830,1060" fill="none" stroke="#2b8a3e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1040" cy="1060" r="4.5" fill="#2b8a3e"/>
+<rect x="826" y="1056" width="8" height="8" fill="#343a40"/>
+<text x="818" y="1024.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SDA</text>
+<text x="818" y="1064.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SCL</text>
+<rect x="656" y="1016" width="8" height="8" fill="#343a40"/>
+<polyline points="660,1020 600,1020" fill="none" stroke="#1c7ed6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="596" y="1016" width="8" height="8" fill="#343a40"/>
+<text x="588" y="1024.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SDA</text>
+<rect x="656" y="1056" width="8" height="8" fill="#343a40"/>
+<polyline points="660,1060 600,1060" fill="none" stroke="#2b8a3e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="596" y="1056" width="8" height="8" fill="#343a40"/>
+<text x="588" y="1064.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SCL</text>
+<rect x="330" y="990" width="270" height="95" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<text x="345" y="1012" font-size="13.5" font-weight="700" text-anchor="start" fill="#212529">LCD 20×4 + I2C backpack</text>
+<text x="345" y="1031" font-size="11.5" font-weight="400" text-anchor="start" fill="#212529">addr 0x27 (0x3F on some: edit pins.h)</text>
+<text x="345" y="1050" font-size="11.5" font-weight="400" text-anchor="start" fill="#212529">VCC +5V_LOGIC, GND</text>
+<text x="345" y="1069" font-size="11.5" font-weight="400" text-anchor="start" fill="#868e96">contrast pot on the backpack</text>
+<rect x="1446" y="236" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="244.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">TRIG1  GPIO4</text>
+<rect x="1446" y="276" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="284.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">ECHO1  GPIO34 (input-only)</text>
+<polyline points="1450,240 1800,240" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1450,280 1640,280" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1640" cy="280" r="4.5" fill="#1098ad"/>
+<polyline points="1640,280 1702,280" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1738,280 1800,280" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1702" y="273" width="36" height="14" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1720" y="269" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">1 kΩ</text>
+<polyline points="1640,280 1640,291" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1640,321 1640,332" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1633" y="291" width="14" height="30" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1651" y="310" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">2 kΩ</text>
+<polyline points="1640,332 1640,342" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1629 342h22M1633 347h14M1637 352h6" stroke="#212529" stroke-width="2"/>
+<rect x="1800" y="215" width="290" height="90" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<rect x="1796" y="236" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="244.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">TRIG</text>
+<rect x="1796" y="276" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="284.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">ECHO (5 V)</text>
+<text x="2078" y="236" font-size="14" font-weight="700" text-anchor="end" fill="#212529">HC-SR04 #1</text>
+<text x="2078" y="254" font-size="12" font-weight="400" text-anchor="end" fill="#212529">Plastic compartment</text>
+<text x="2078" y="288" font-size="11.5" font-weight="400" text-anchor="end" fill="#e03131">VCC +5V_LOGIC, GND</text>
+<rect x="1446" y="366" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="374.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">TRIG2  GPIO13</text>
+<rect x="1446" y="406" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="414.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">ECHO2  GPIO35 (input-only)</text>
+<polyline points="1450,370 1800,370" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1450,410 1640,410" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1640" cy="410" r="4.5" fill="#1098ad"/>
+<polyline points="1640,410 1702,410" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1738,410 1800,410" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1702" y="403" width="36" height="14" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1720" y="399" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">1 kΩ</text>
+<polyline points="1640,410 1640,421" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1640,451 1640,462" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1633" y="421" width="14" height="30" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1651" y="440" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">2 kΩ</text>
+<polyline points="1640,462 1640,472" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1629 472h22M1633 477h14M1637 482h6" stroke="#212529" stroke-width="2"/>
+<rect x="1800" y="345" width="290" height="90" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<rect x="1796" y="366" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="374.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">TRIG</text>
+<rect x="1796" y="406" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="414.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">ECHO (5 V)</text>
+<text x="2078" y="366" font-size="14" font-weight="700" text-anchor="end" fill="#212529">HC-SR04 #2</text>
+<text x="2078" y="384" font-size="12" font-weight="400" text-anchor="end" fill="#212529">Paper compartment</text>
+<text x="2078" y="418" font-size="11.5" font-weight="400" text-anchor="end" fill="#e03131">VCC +5V_LOGIC, GND</text>
+<rect x="1446" y="496" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="504.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">TRIG3  GPIO14</text>
+<rect x="1446" y="536" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="544.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">ECHO3  GPIO36 (input-only)</text>
+<polyline points="1450,500 1800,500" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1450,540 1640,540" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1640" cy="540" r="4.5" fill="#1098ad"/>
+<polyline points="1640,540 1702,540" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1738,540 1800,540" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1702" y="533" width="36" height="14" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1720" y="529" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">1 kΩ</text>
+<polyline points="1640,540 1640,551" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1640,581 1640,592" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1633" y="551" width="14" height="30" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1651" y="570" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">2 kΩ</text>
+<polyline points="1640,592 1640,602" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1629 602h22M1633 607h14M1637 612h6" stroke="#212529" stroke-width="2"/>
+<rect x="1800" y="475" width="290" height="90" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<rect x="1796" y="496" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="504.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">TRIG</text>
+<rect x="1796" y="536" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="544.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">ECHO (5 V)</text>
+<text x="2078" y="496" font-size="14" font-weight="700" text-anchor="end" fill="#212529">HC-SR04 #3</text>
+<text x="2078" y="514" font-size="12" font-weight="400" text-anchor="end" fill="#212529">Metal compartment</text>
+<text x="2078" y="548" font-size="11.5" font-weight="400" text-anchor="end" fill="#e03131">VCC +5V_LOGIC, GND</text>
+<rect x="1446" y="626" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="634.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">TRIG4  GPIO27</text>
+<rect x="1446" y="666" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="674.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">ECHO4  GPIO39 (input-only)</text>
+<polyline points="1450,630 1800,630" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1450,670 1640,670" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1640" cy="670" r="4.5" fill="#1098ad"/>
+<polyline points="1640,670 1702,670" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1738,670 1800,670" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1702" y="663" width="36" height="14" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1720" y="659" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">1 kΩ</text>
+<polyline points="1640,670 1640,681" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1640,711 1640,722" fill="none" stroke="#1098ad" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1633" y="681" width="14" height="30" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1651" y="700" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">2 kΩ</text>
+<polyline points="1640,722 1640,732" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1629 732h22M1633 737h14M1637 742h6" stroke="#212529" stroke-width="2"/>
+<rect x="1800" y="605" width="290" height="90" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<rect x="1796" y="626" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="634.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">TRIG</text>
+<rect x="1796" y="666" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="674.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">ECHO (5 V)</text>
+<text x="2078" y="626" font-size="14" font-weight="700" text-anchor="end" fill="#212529">HC-SR04 #4</text>
+<text x="2078" y="644" font-size="12" font-weight="400" text-anchor="end" fill="#212529">Unknown compartment</text>
+<text x="2078" y="678" font-size="11.5" font-weight="400" text-anchor="end" fill="#e03131">VCC +5V_LOGIC, GND</text>
+<text x="1655" y="728" font-size="11.5" font-weight="600" text-anchor="start" fill="#1098ad">Echo divider: 5 V → 3.33 V</text>
+<rect x="1446" y="776" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="784.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SERVO  GPIO32 (50 Hz PWM)</text>
+<polyline points="1450,780 1800,780" fill="none" stroke="#b08900" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1800" y="752" width="290" height="62" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<rect x="1796" y="776" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="784.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">SIG</text>
+<text x="2078" y="774" font-size="13" font-weight="700" text-anchor="end" fill="#212529">MG996R #1: tray (rotate)</text>
+<text x="2078" y="794" font-size="11.5" font-weight="400" text-anchor="end" fill="#a61e4d">V+ +5V_SERVO, GND</text>
+<rect x="1446" y="866" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="874.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">SERVO  GPIO33 (50 Hz PWM)</text>
+<polyline points="1450,870 1800,870" fill="none" stroke="#b08900" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1800" y="842" width="290" height="62" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<rect x="1796" y="866" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="874.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">SIG</text>
+<text x="2078" y="864" font-size="13" font-weight="700" text-anchor="end" fill="#212529">MG996R #2: flap (tilt)</text>
+<text x="2078" y="884" font-size="11.5" font-weight="400" text-anchor="end" fill="#a61e4d">V+ +5V_SERVO, GND</text>
+<rect x="1446" y="966" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="974.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">LOCK  GPIO2 (HIGH = open, ≤5 s)</text>
+<polyline points="1450,970 1480,970" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1480,970 1502,970" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1538,970 1560,970" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1502" y="963" width="36" height="14" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1520" y="959" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">220 Ω</text>
+<polyline points="1560,970 1620,970" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1590" cy="970" r="4.5" fill="#364fc7"/>
+<polyline points="1590,970 1590,979" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1590,1009 1590,1018" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1583" y="979" width="14" height="30" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1579" y="998" font-size="11.5" font-weight="600" text-anchor="end" fill="#212529">10 kΩ</text>
+<polyline points="1590,1018 1590,1028" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1579 1028h22M1583 1033h14M1587 1038h6" stroke="#212529" stroke-width="2"/>
+<rect x="1620" y="945" width="150" height="90" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1695" y="1000" font-size="12.5" font-weight="700" text-anchor="middle" fill="#212529">N-MOSFET</text>
+<text x="1695" y="1016" font-size="11" font-weight="400" text-anchor="middle" fill="#212529">logic-level</text>
+<text x="1695" y="1030" font-size="11" font-weight="400" text-anchor="middle" fill="#868e96">(IRLZ44N)</text>
+<rect x="1616" y="966" width="8" height="8" fill="#343a40"/>
+<text x="1630" y="974.5" font-size="12" font-weight="700" text-anchor="start" fill="#212529">G</text>
+<rect x="1766" y="971" width="8" height="8" fill="#343a40"/>
+<text x="1760" y="979.5" font-size="12" font-weight="700" text-anchor="end" fill="#212529">D</text>
+<polyline points="1695,1035 1695,1045" fill="none" stroke="#212529" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1695,1045 1695,1055" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1684 1055h22M1688 1060h14M1692 1065h6" stroke="#212529" stroke-width="2"/>
+<text x="1705" y="1052" font-size="12" font-weight="700" text-anchor="start" fill="#212529">S</text>
+<polyline points="1770,975 1800,975" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1800" y="940" width="290" height="90" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="1796" y="971" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="979.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">coil −</text>
+<text x="2078" y="960" font-size="13.5" font-weight="700" text-anchor="end" fill="#212529">Solenoid lock 12 V</text>
+<text x="2078" y="979" font-size="11.5" font-weight="400" text-anchor="end" fill="#d9480f">coil + → +12V</text>
+<text x="2078" y="997" font-size="11.5" font-weight="400" text-anchor="end" fill="#212529">flyback diode 1N5819 across</text>
+<text x="2078" y="1014" font-size="11.5" font-weight="400" text-anchor="end" fill="#212529">coil, stripe (K) to +12V</text>
+<rect x="1446" y="1076" width="8" height="8" fill="#343a40"/>
+<text x="1438" y="1084.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">BUZZER  GPIO12 (strap: LOW at boot)</text>
+<polyline points="1450,1080 1500,1080" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1490" cy="1080" r="4.5" fill="#364fc7"/>
+<polyline points="1490,1080 1490,1087" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1490,1117 1490,1124" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1483" y="1087" width="14" height="30" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1501" y="1106" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">10 kΩ</text>
+<polyline points="1490,1124 1490,1134" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1479 1134h22M1483 1139h14M1487 1144h6" stroke="#212529" stroke-width="2"/>
+<polyline points="1500,1080 1542,1080" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1578,1080 1620,1080" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1542" y="1073" width="36" height="14" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1560" y="1069" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">1 kΩ</text>
+<rect x="1620" y="1058" width="150" height="80" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1695" y="1108" font-size="12.5" font-weight="700" text-anchor="middle" fill="#212529">NPN S8050</text>
+<text x="1695" y="1124" font-size="11" font-weight="400" text-anchor="middle" fill="#868e96">(or 2N2222)</text>
+<rect x="1616" y="1076" width="8" height="8" fill="#343a40"/>
+<text x="1630" y="1084.5" font-size="12" font-weight="700" text-anchor="start" fill="#212529">B</text>
+<rect x="1766" y="1084" width="8" height="8" fill="#343a40"/>
+<text x="1760" y="1092.5" font-size="12" font-weight="700" text-anchor="end" fill="#212529">C</text>
+<polyline points="1695,1138 1695,1146" fill="none" stroke="#212529" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1695,1146 1695,1156" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1684 1156h22M1688 1161h14M1692 1166h6" stroke="#212529" stroke-width="2"/>
+<text x="1705" y="1153" font-size="12" font-weight="700" text-anchor="start" fill="#212529">E</text>
+<polyline points="1770,1088 1800,1088" fill="none" stroke="#e03131" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1800" y="1055" width="290" height="70" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="1796" y="1084" width="8" height="8" fill="#343a40"/>
+<text x="1812" y="1092.5" font-size="14" font-weight="700" text-anchor="start" fill="#212529">−</text>
+<text x="2078" y="1077" font-size="13.5" font-weight="700" text-anchor="end" fill="#212529">Active buzzer 5 V</text>
+<text x="2078" y="1096" font-size="11.5" font-weight="400" text-anchor="end" fill="#e03131">+ → +5V_LOGIC</text>
+<text x="2078" y="1114" font-size="11.5" font-weight="400" text-anchor="end" fill="#868e96">(no tone generation)</text>
+<text x="2140" y="245" font-size="14" font-weight="700" text-anchor="start" fill="#212529">Driver notes</text>
+<text x="2140" y="270" font-size="12" font-weight="400" text-anchor="start" fill="#495057">• ECHO pins 34/35/36/39 are input-only:</text>
+<text x="2140" y="289" font-size="12" font-weight="400" text-anchor="start" fill="#495057">  always through the 1 kΩ / 2 kΩ divider.</text>
+<text x="2140" y="308" font-size="12" font-weight="400" text-anchor="start" fill="#495057">• Servo signal straight from the GPIO;</text>
+<text x="2140" y="327" font-size="12" font-weight="400" text-anchor="start" fill="#495057">  servo power from its own buck.</text>
+<text x="2140" y="346" font-size="12" font-weight="400" text-anchor="start" fill="#495057">• 10 kΩ on GPIO12 keeps the flash-</text>
+<text x="2140" y="365" font-size="12" font-weight="400" text-anchor="start" fill="#495057">  voltage strap LOW at reset.</text>
+<text x="2140" y="384" font-size="12" font-weight="400" text-anchor="start" fill="#495057">• 10 kΩ gate pull-down keeps the lock</text>
+<text x="2140" y="403" font-size="12" font-weight="400" text-anchor="start" fill="#495057">  shut while the ESP32 boots.</text>
+<text x="2140" y="422" font-size="12" font-weight="400" text-anchor="start" fill="#495057">• Firmware caps the lock at 5 s.</text>
+<rect x="1181" y="1146" width="8" height="8" fill="#343a40"/>
+<text x="1185" y="1140" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">VIN</text>
+<polyline points="1185,1150 1185,1172" fill="none" stroke="#e03131" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(90 1185 1172)">
+<rect x="1185" y="1161" width="82.60000000000001" height="22" rx="11" fill="#e03131" fill-opacity="0.12" stroke="#e03131" stroke-width="1.4"/>
+<text x="1226.3" y="1176.5" font-size="12" font-weight="600" text-anchor="middle" fill="#e03131">+5V_LOGIC</text>
+</g>
+<rect x="1231" y="1146" width="8" height="8" fill="#343a40"/>
+<text x="1235" y="1140" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">GND</text>
+<polyline points="1235,1150 1235,1160" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1224 1160h22M1228 1165h14M1232 1170h6" stroke="#212529" stroke-width="2"/>
+<rect x="1281" y="1146" width="8" height="8" fill="#343a40"/>
+<text x="1285" y="1140" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">3V3</text>
+<polyline points="1285,1150 1285,1172" fill="none" stroke="#f08c00" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(90 1285 1172)">
+<rect x="1285" y="1161" width="82.60000000000001" height="22" rx="11" fill="#f08c00" fill-opacity="0.12" stroke="#f08c00" stroke-width="1.4"/>
+<text x="1326.3" y="1176.5" font-size="12" font-weight="600" text-anchor="middle" fill="#f08c00">+3V3_MAIN</text>
+</g>
+<rect x="1356" y="1146" width="8" height="8" fill="#343a40"/>
+<text x="1360" y="1140" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">TX 17</text>
+<rect x="1411" y="1146" width="8" height="8" fill="#343a40"/>
+<text x="1415" y="1140" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">RX 16</text>
+<rect x="1500" y="1320" width="300" height="530" rx="12" fill="#fff4e6" stroke="#d9480f" stroke-width="2.4"/>
+<text x="1650" y="1390" font-size="17" font-weight="700" text-anchor="middle" fill="#d9480f">VISION NODE</text>
+<text x="1650" y="1410" font-size="13" font-weight="400" text-anchor="middle" fill="#d9480f">ESP32-S3-CAM N16R8</text>
+<text x="1516" y="1448" font-size="12" font-weight="700" text-anchor="start" fill="#212529">On the board (no wiring):</text>
+<text x="1516" y="1467" font-size="12" font-weight="400" text-anchor="start" fill="#495057">• Camera, ESP32S3_EYE pins:</text>
+<text x="1516" y="1486" font-size="12" font-weight="400" text-anchor="start" fill="#495057">  XCLK 15, SIOD 4, SIOC 5</text>
+<text x="1516" y="1505" font-size="12" font-weight="400" text-anchor="start" fill="#495057">  PCLK 13, VSYNC 6, HREF 7</text>
+<text x="1516" y="1524" font-size="12" font-weight="400" text-anchor="start" fill="#495057">  Y2-Y9: 11 9 8 10 12 18 17 16</text>
+<text x="1516" y="1543" font-size="12" font-weight="400" text-anchor="start" fill="#495057">• microSD (SD_MMC 1-bit):</text>
+<text x="1516" y="1562" font-size="12" font-weight="400" text-anchor="start" fill="#495057">  CMD 38, CLK 39, D0 40</text>
+<text x="1516" y="1581" font-size="12" font-weight="400" text-anchor="start" fill="#495057">• Status RGB LED: GPIO48</text>
+<text x="1516" y="1600" font-size="12" font-weight="400" text-anchor="start" fill="#495057">• USB-C: power + console</text>
+<text x="1516" y="1619" font-size="12" font-weight="400" text-anchor="start" fill="#495057"></text>
+<text x="1516" y="1638" font-size="12" font-weight="400" text-anchor="start" fill="#495057">Never use: 0, 3, 19, 20,</text>
+<text x="1516" y="1657" font-size="12" font-weight="400" text-anchor="start" fill="#495057">35-37, 43-46 (strap/USB/PSRAM)</text>
+<text x="1516" y="1676" font-size="12" font-weight="400" text-anchor="start" fill="#495057"></text>
+<text x="1516" y="1695" font-size="12" font-weight="400" text-anchor="start" fill="#495057">* = CHECK ON BOARD pin:</text>
+<text x="1516" y="1714" font-size="12" font-weight="400" text-anchor="start" fill="#495057">  verify with bench_pins.</text>
+<rect x="1556" y="1316" width="8" height="8" fill="#343a40"/>
+<text x="1560" y="1342" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">RX 41*</text>
+<rect x="1636" y="1316" width="8" height="8" fill="#343a40"/>
+<text x="1640" y="1342" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">TX 42*</text>
+<polyline points="1360,1150 1360,1244 1560,1244 1560,1320" fill="none" stroke="#c2255c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1415,1150 1415,1222 1640,1222 1640,1320" fill="none" stroke="#c2255c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1470" y="1214" font-size="12" font-weight="600" text-anchor="start" fill="#c2255c">main TX 17 → S3 RX 41</text>
+<text x="1658" y="1262" font-size="12" font-weight="600" text-anchor="start" fill="#c2255c">S3 TX 42 → main RX 16</text>
+<text x="1658" y="1290" font-size="11.5" font-weight="400" text-anchor="start" fill="#c2255c">UART1, 115200 8N1, 3.3 V, common GND</text>
+<rect x="1556" y="1846" width="8" height="8" fill="#343a40"/>
+<text x="1560" y="1840" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">5V</text>
+<polyline points="1560,1850 1560,1870" fill="none" stroke="#e03131" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(90 1560 1870)">
+<rect x="1560" y="1859" width="82.60000000000001" height="22" rx="11" fill="#e03131" fill-opacity="0.12" stroke="#e03131" stroke-width="1.4"/>
+<text x="1601.3" y="1874.5" font-size="12" font-weight="600" text-anchor="middle" fill="#e03131">+5V_LOGIC</text>
+</g>
+<rect x="1616" y="1846" width="8" height="8" fill="#343a40"/>
+<text x="1620" y="1840" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">GND</text>
+<polyline points="1620,1850 1620,1860" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1609 1860h22M1613 1865h14M1617 1870h6" stroke="#212529" stroke-width="2"/>
+<rect x="1676" y="1846" width="8" height="8" fill="#343a40"/>
+<text x="1680" y="1840" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">3V3</text>
+<polyline points="1680,1850 1680,1870" fill="none" stroke="#f08c00" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(90 1680 1870)">
+<rect x="1680" y="1859" width="67.80000000000001" height="22" rx="11" fill="#f08c00" fill-opacity="0.12" stroke="#f08c00" stroke-width="1.4"/>
+<text x="1713.9" y="1874.5" font-size="12" font-weight="600" text-anchor="middle" fill="#f08c00">+3V3_S3</text>
+</g>
+<rect x="1796" y="1376" width="8" height="8" fill="#343a40"/>
+<text x="1788" y="1384.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">GPIO1*</text>
+<text x="1814" y="1372" font-size="11.5" font-weight="600" text-anchor="start" fill="#495057">IR item sensor</text>
+<polyline points="1800,1380 2150,1380" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="2150" y="1345" width="330" height="82" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="2146" y="1376" width="8" height="8" fill="#343a40"/>
+<text x="2162" y="1384.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">OUT</text>
+<text x="2468" y="1366" font-size="13.5" font-weight="700" text-anchor="end" fill="#212529">IR item sensor (chamber)</text>
+<text x="2468" y="1385" font-size="11.5" font-weight="400" text-anchor="end" fill="#f08c00">VCC +3V3_S3, GND</text>
+<text x="2468" y="1403" font-size="11" font-weight="400" text-anchor="end" fill="#212529">OUT active LOW (internal pull-up, falling edge)</text>
+<text x="2468" y="1420" font-size="11" font-weight="400" text-anchor="end" fill="#868e96">5 V sensor? add a 1 k/2 k divider on OUT</text>
+<rect x="1796" y="1496" width="8" height="8" fill="#343a40"/>
+<text x="1788" y="1504.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">GPIO2*</text>
+<text x="1814" y="1492" font-size="11.5" font-weight="600" text-anchor="start" fill="#495057">inductive</text>
+<polyline points="1800,1500 1950,1500" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1950" y="1470" width="150" height="105" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="2025" y="1560" font-size="13" font-weight="700" text-anchor="middle" fill="#212529">PC817</text>
+<rect x="1946" y="1496" width="8" height="8" fill="#343a40"/>
+<text x="1960" y="1504.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">4 C</text>
+<rect x="1946" y="1541" width="8" height="8" fill="#343a40"/>
+<text x="1960" y="1549.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">3 E</text>
+<rect x="2096" y="1496" width="8" height="8" fill="#343a40"/>
+<text x="2090" y="1504.5" font-size="11.5" font-weight="600" text-anchor="end" fill="#212529">1 A</text>
+<rect x="2096" y="1541" width="8" height="8" fill="#343a40"/>
+<text x="2090" y="1549.5" font-size="11.5" font-weight="600" text-anchor="end" fill="#212529">2 K</text>
+<polyline points="1950,1545 1915,1545 1915,1555" fill="none" stroke="#212529" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1915,1555 1915,1565" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1904 1565h22M1908 1570h14M1912 1575h6" stroke="#212529" stroke-width="2"/>
+<polyline points="2100,1500 2139.5,1500" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2175.5,1500 2215,1500" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="2139.5" y="1493" width="36" height="14" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="2157.5" y="1489" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">1.2 kΩ</text>
+<polyline points="2215,1500 2228,1500" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="2228" y="1489" width="45.6" height="22" rx="11" fill="#d9480f" fill-opacity="0.12" stroke="#d9480f" stroke-width="1.4"/>
+<text x="2250.8" y="1504.5" font-size="12" font-weight="600" text-anchor="middle" fill="#d9480f">+12V</text>
+<polyline points="2100,1545 2330,1545" fill="none" stroke="#212529" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2215" y="1539" font-size="11" font-weight="400" text-anchor="middle" fill="#495057">BLK (OUT)</text>
+<rect x="2330" y="1515" width="340" height="82" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="2326" y="1541" width="8" height="8" fill="#343a40"/>
+<text x="2342" y="1549.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">BLK</text>
+<text x="2658" y="1535" font-size="13.5" font-weight="700" text-anchor="end" fill="#212529">Inductive sensor, NPN NO</text>
+<text x="2658" y="1554" font-size="11.5" font-weight="400" text-anchor="end" fill="#868e96">(e.g. LJ12A3-4-Z/BX, 6-36 V)</text>
+<text x="2658" y="1572" font-size="11.5" font-weight="400" text-anchor="end" fill="#d9480f">BRN +12V, BLU GND</text>
+<text x="2658" y="1590" font-size="11" font-weight="400" text-anchor="end" fill="#212529">metal → BLK low → PC817 on → GPIO LOW</text>
+<text x="1814" y="1520" font-size="10.5" font-weight="400" text-anchor="start" fill="#868e96">INPUT_PULLUP,</text>
+<text x="1814" y="1533" font-size="10.5" font-weight="400" text-anchor="start" fill="#868e96">LOW = metal</text>
+<rect x="1796" y="1636" width="8" height="8" fill="#343a40"/>
+<text x="1788" y="1644.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">GPIO14*</text>
+<polyline points="1800,1640 1840,1640" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1840,1640 1862,1640" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1898,1640 1920,1640" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1862" y="1633" width="36" height="14" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1880" y="1629" font-size="11.5" font-weight="600" text-anchor="middle" fill="#212529">220 Ω</text>
+<text x="1814" y="1662" font-size="11.5" font-weight="600" text-anchor="start" fill="#495057">chamber LED</text>
+<circle cx="1940" cy="1640" r="4.5" fill="#364fc7"/>
+<polyline points="1920,1640 1960,1640" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1940,1640 1940,1648" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1940,1678 1940,1686" fill="none" stroke="#364fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1933" y="1648" width="14" height="30" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1929" y="1667" font-size="11.5" font-weight="600" text-anchor="end" fill="#212529">10 kΩ</text>
+<polyline points="1940,1686 1940,1696" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1929 1696h22M1933 1701h14M1937 1706h6" stroke="#212529" stroke-width="2"/>
+<rect x="1960" y="1615" width="140" height="85" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="2030" y="1670" font-size="12.5" font-weight="700" text-anchor="middle" fill="#212529">N-MOSFET</text>
+<text x="2030" y="1686" font-size="11" font-weight="400" text-anchor="middle" fill="#212529">logic-level</text>
+<rect x="1956" y="1636" width="8" height="8" fill="#343a40"/>
+<text x="1970" y="1644.5" font-size="12" font-weight="700" text-anchor="start" fill="#212529">G</text>
+<rect x="2096" y="1646" width="8" height="8" fill="#343a40"/>
+<text x="2090" y="1654.5" font-size="12" font-weight="700" text-anchor="end" fill="#212529">D</text>
+<polyline points="2030,1700 2030,1706" fill="none" stroke="#212529" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2030,1706 2030,1716" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2019 1716h22M2023 1721h14M2027 1726h6" stroke="#212529" stroke-width="2"/>
+<polyline points="2100,1650 2150,1650" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="2150" y="1615" width="330" height="72" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="2146" y="1646" width="8" height="8" fill="#343a40"/>
+<text x="2162" y="1654.5" font-size="14" font-weight="700" text-anchor="start" fill="#212529">−</text>
+<text x="2468" y="1638" font-size="13" font-weight="700" text-anchor="end" fill="#212529">Chamber LED (white, 12 V module)</text>
+<text x="2468" y="1657" font-size="11.5" font-weight="400" text-anchor="end" fill="#d9480f">+ → +12V</text>
+<text x="2468" y="1675" font-size="11" font-weight="400" text-anchor="end" fill="#868e96">on ~300 ms before each capture</text>
+<rect x="1796" y="1776" width="8" height="8" fill="#343a40"/>
+<text x="1788" y="1784.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">GPIO21* TX</text>
+<rect x="1796" y="1816" width="8" height="8" fill="#343a40"/>
+<text x="1788" y="1824.5" font-size="12.5" font-weight="600" text-anchor="end" fill="#212529">GPIO47* RX</text>
+<polyline points="1800,1780 2150,1780" fill="none" stroke="#5c940d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1800,1820 2150,1820" fill="none" stroke="#5c940d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1975" y="1772" font-size="11.5" font-weight="600" text-anchor="middle" fill="#5c940d">modem UART2, 115200 8N1</text>
+<rect x="2150" y="1740" width="380" height="165" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="2146" y="1776" width="8" height="8" fill="#343a40"/>
+<text x="2162" y="1784.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">RXD</text>
+<rect x="2146" y="1816" width="8" height="8" fill="#343a40"/>
+<text x="2162" y="1824.5" font-size="12.5" font-weight="600" text-anchor="start" fill="#212529">TXD</text>
+<text x="2518" y="1762" font-size="13.5" font-weight="700" text-anchor="end" fill="#212529">SIMCOM A7670E 4G LTE board</text>
+<text x="2518" y="1781" font-size="11.5" font-weight="400" text-anchor="end" fill="#212529">UART at 3.3 V logic, auto power-on</text>
+<text x="2518" y="1800" font-size="11.5" font-weight="400" text-anchor="end" fill="#212529">PWRKEY: not connected</text>
+<text x="2518" y="1819" font-size="11.5" font-weight="400" text-anchor="end" fill="#e03131">VIN +5V_LOGIC, GND</text>
+<text x="2518" y="1838" font-size="11.5" font-weight="400" text-anchor="end" fill="#212529">2 A peaks: short thick wires,</text>
+<text x="2518" y="1857" font-size="11.5" font-weight="400" text-anchor="end" fill="#212529">1000 µF at the module</text>
+<text x="2518" y="1876" font-size="11.5" font-weight="400" text-anchor="end" fill="#212529">LTE antenna + nano-SIM</text>
+<text x="2518" y="1895" font-size="11.5" font-weight="400" text-anchor="end" fill="#868e96">(Smart/TNT, APN internet)</text>
+<rect x="50" y="1330" width="210" height="110" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="65" y="1354" font-size="14" font-weight="700" text-anchor="start" fill="#212529">Solar panel</text>
+<text x="65" y="1373" font-size="12" font-weight="400" text-anchor="start" fill="#212529">12 V nominal</text>
+<text x="65" y="1391" font-size="11.5" font-weight="400" text-anchor="start" fill="#868e96">Voc must stay &lt; 36 V</text>
+<text x="65" y="1408" font-size="11.5" font-weight="400" text-anchor="start" fill="#868e96">(INA226 limit)</text>
+<rect x="256" y="1356" width="8" height="8" fill="#343a40"/>
+<text x="250" y="1364.5" font-size="15" font-weight="700" text-anchor="end" fill="#212529">+</text>
+<rect x="256" y="1421" width="8" height="8" fill="#343a40"/>
+<text x="250" y="1429.5" font-size="15" font-weight="700" text-anchor="end" fill="#212529">−</text>
+<polyline points="260,1360 330,1360" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="330" y="1330" width="210" height="62" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<text x="435" y="1351" font-size="12.5" font-weight="700" text-anchor="middle" fill="#212529">INA226 #2 shunt 0.01 Ω</text>
+<text x="435" y="1368" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">(addr 0x41) solar current</text>
+<text x="435" y="1384" font-size="10.5" font-weight="400" text-anchor="middle" fill="#868e96">IN+ panel side → IN− controller</text>
+<rect x="326" y="1356" width="8" height="8" fill="#343a40"/>
+<rect x="536" y="1356" width="8" height="8" fill="#343a40"/>
+<polyline points="540,1360 620,1360" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="260,1425 620,1425" fill="none" stroke="#212529" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="620" y="1325" width="250" height="130" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="745" y="1347" font-size="13.5" font-weight="700" text-anchor="middle" fill="#212529">Solar charge controller</text>
+<text x="745" y="1365" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">12 V, PWM or MPPT</text>
+<text x="745" y="1382" font-size="11.5" font-weight="600" text-anchor="middle" fill="#e03131">COMMON-NEGATIVE type</text>
+<text x="745" y="1399" font-size="11" font-weight="400" text-anchor="middle" fill="#868e96">(LOAD terminals unused)</text>
+<rect x="616" y="1356" width="8" height="8" fill="#343a40"/>
+<text x="630" y="1364.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">PV+</text>
+<rect x="616" y="1421" width="8" height="8" fill="#343a40"/>
+<text x="630" y="1429.5" font-size="11.5" font-weight="600" text-anchor="start" fill="#212529">PV−</text>
+<rect x="676" y="1451" width="8" height="8" fill="#343a40"/>
+<text x="680" y="1446" font-size="11" font-weight="600" text-anchor="middle" fill="#212529">BAT−</text>
+<rect x="796" y="1451" width="8" height="8" fill="#343a40"/>
+<text x="800" y="1446" font-size="11" font-weight="600" text-anchor="middle" fill="#212529">BAT+</text>
+<polyline points="680,1455 680,1530" fill="none" stroke="#212529" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="800,1455 800,1530" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="680" cy="1492" r="4.5" fill="#212529"/>
+<polyline points="680,1492 600,1492 600,1500" fill="none" stroke="#212529" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="600,1500 600,1510" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M589 1510h22M593 1515h14M597 1520h6" stroke="#212529" stroke-width="2"/>
+<text x="590" y="1540" font-size="11.5" font-weight="600" text-anchor="end" fill="#212529">GND star point</text>
+<text x="590" y="1556" font-size="11.5" font-weight="400" text-anchor="end" fill="#212529">(battery −)</text>
+<rect x="620" y="1530" width="250" height="95" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="676" y="1526" width="8" height="8" fill="#343a40"/>
+<text x="680" y="1550" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">−</text>
+<rect x="796" y="1526" width="8" height="8" fill="#343a40"/>
+<text x="800" y="1550" font-size="15" font-weight="700" text-anchor="middle" fill="#212529">+</text>
+<text x="745" y="1575" font-size="14" font-weight="700" text-anchor="middle" fill="#212529">12 V battery</text>
+<text x="745" y="1593" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">low 12.3 V / critical 11.6 V</text>
+<text x="745" y="1610" font-size="11" font-weight="400" text-anchor="middle" fill="#868e96">(admin Settings)</text>
+<circle cx="800" cy="1492" r="4.5" fill="#d9480f"/>
+<polyline points="800,1492 905,1492" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="905" y="1478" width="90" height="28" rx="14" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="950" y="1497" font-size="11.5" font-weight="700" text-anchor="middle" fill="#212529">FUSE</text>
+<text x="950" y="1470" font-size="11" font-weight="400" text-anchor="middle" fill="#868e96">e.g. 10 A</text>
+<polyline points="995,1492 1040,1492" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1040" y="1455" width="220" height="75" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1150" y="1476" font-size="12.5" font-weight="700" text-anchor="middle" fill="#212529">INA226 #1 shunt 0.01 Ω</text>
+<text x="1150" y="1493" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">(addr 0x40) load current</text>
+<text x="1150" y="1509" font-size="11" font-weight="600" text-anchor="middle" fill="#d9480f">VBUS → IN+ (battery side)</text>
+<text x="1150" y="1524" font-size="10.5" font-weight="400" text-anchor="middle" fill="#868e96">= battery voltage</text>
+<rect x="1036" y="1488" width="8" height="8" fill="#343a40"/>
+<rect x="1256" y="1488" width="8" height="8" fill="#343a40"/>
+<polyline points="1260,1492 1310,1492 1310,1700" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1310,1700 150,1700" fill="none" stroke="#d9480f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1290" y="1690" font-size="13" font-weight="700" text-anchor="end" fill="#d9480f">+12V LOAD BUS</text>
+<circle cx="250" cy="1700" r="4.5" fill="#d9480f"/>
+<polyline points="250,1700 250,1745" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="590" cy="1700" r="4.5" fill="#d9480f"/>
+<polyline points="590,1700 590,1745" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1040" cy="1700" r="4.5" fill="#d9480f"/>
+<polyline points="1040,1700 1040,1745" fill="none" stroke="#d9480f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="120" y="1745" width="260" height="105" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="250" y="1768" font-size="12.5" font-weight="700" text-anchor="middle" fill="#212529">Buck A 12 → 5-6 V, ≥ 5 A</text>
+<text x="250" y="1787" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">servos only</text>
+<text x="250" y="1805" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">1000 µF at the servo plugs</text>
+<polyline points="250,1850 250,1868" fill="none" stroke="#a61e4d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="250" y="1869" width="82.60000000000001" height="22" rx="11" fill="#a61e4d" fill-opacity="0.12" stroke="#a61e4d" stroke-width="1.4"/>
+<text x="291.3" y="1884.5" font-size="12" font-weight="600" text-anchor="middle" fill="#a61e4d">+5V_SERVO</text>
+<rect x="460" y="1745" width="260" height="105" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="590" y="1768" font-size="12.5" font-weight="700" text-anchor="middle" fill="#212529">Buck B 12 → 5 V, ≥ 3 A</text>
+<text x="590" y="1787" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">logic, sensors, modem</text>
+<text x="590" y="1805" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">470-1000 µF output</text>
+<polyline points="590,1850 590,1868" fill="none" stroke="#e03131" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="590" y="1869" width="82.60000000000001" height="22" rx="11" fill="#e03131" fill-opacity="0.12" stroke="#e03131" stroke-width="1.4"/>
+<text x="631.3" y="1884.5" font-size="12" font-weight="600" text-anchor="middle" fill="#e03131">+5V_LOGIC</text>
+<rect x="800" y="1745" width="480" height="105" rx="8" fill="#ffffff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1040" y="1768" font-size="12.5" font-weight="700" text-anchor="middle" fill="#212529">+12V loads (straight from the bus)</text>
+<text x="1040" y="1787" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">solenoid coil +, chamber LED +,</text>
+<text x="1040" y="1805" font-size="11.5" font-weight="400" text-anchor="middle" fill="#212529">inductive sensor BRN, PC817 1.2 kΩ</text>
+<text x="1040" y="1823" font-size="11" font-weight="400" text-anchor="middle" fill="#868e96">fuse each branch as your design requires</text>
+<rect x="60" y="1924" width="45.6" height="22" rx="11" fill="#d9480f" fill-opacity="0.12" stroke="#d9480f" stroke-width="1.4"/>
+<text x="82.8" y="1939.5" font-size="12" font-weight="600" text-anchor="middle" fill="#d9480f">+12V</text>
+<text x="200" y="1939.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">solenoid lock, chamber LED, inductive sensor (BRN), PC817 LED resistor</text>
+<rect x="60" y="1958" width="82.60000000000001" height="22" rx="11" fill="#a61e4d" fill-opacity="0.12" stroke="#a61e4d" stroke-width="1.4"/>
+<text x="101.30000000000001" y="1973.5" font-size="12" font-weight="600" text-anchor="middle" fill="#a61e4d">+5V_SERVO</text>
+<text x="200" y="1973.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">MG996R #1 and #2 V+ (never from the ESP32 5 V pin)</text>
+<rect x="60" y="1992" width="82.60000000000001" height="22" rx="11" fill="#e03131" fill-opacity="0.12" stroke="#e03131" stroke-width="1.4"/>
+<text x="101.30000000000001" y="2007.5" font-size="12" font-weight="600" text-anchor="middle" fill="#e03131">+5V_LOGIC</text>
+<text x="200" y="2007.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">ESP32 VIN, S3-CAM 5V, A7670E VIN, HC-SR04 ×4, LCD, BSS138 HV, buzzer +</text>
+<rect x="60" y="2026" width="82.60000000000001" height="22" rx="11" fill="#f08c00" fill-opacity="0.12" stroke="#f08c00" stroke-width="1.4"/>
+<text x="101.30000000000001" y="2041.5" font-size="12" font-weight="600" text-anchor="middle" fill="#f08c00">+3V3_MAIN</text>
+<text x="200" y="2041.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">from the ESP32 3V3 pin: RC522, INA226 ×2, PCF8574 + LED anodes, BSS138 LV</text>
+<rect x="60" y="2060" width="67.80000000000001" height="22" rx="11" fill="#f08c00" fill-opacity="0.12" stroke="#f08c00" stroke-width="1.4"/>
+<text x="93.9" y="2075.5" font-size="12" font-weight="600" text-anchor="middle" fill="#f08c00">+3V3_S3</text>
+<text x="200" y="2075.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">from the S3-CAM 3V3 pin: IR sensor</text>
+<rect x="60" y="2094" width="38.2" height="22" rx="11" fill="#212529" fill-opacity="0.12" stroke="#212529" stroke-width="1.4"/>
+<text x="79.1" y="2109.5" font-size="12" font-weight="600" text-anchor="middle" fill="#212529">GND</text>
+<text x="200" y="2109.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">ONE common ground: battery −, controller, both bucks, both boards, modem, all modules</text>
+<rect x="1380" y="1965" width="1380" height="215" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="1.6"/>
+<text x="1400" y="1991" font-size="15" font-weight="700" text-anchor="start" fill="#212529">Legend</text>
+<polyline points="1400,2017 1440,2017" fill="none" stroke="#d9480f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1450" y="2021.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">+12 V</text>
+<polyline points="1660,2017 1700,2017" fill="none" stroke="#e03131" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1710" y="2021.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">+5 V logic</text>
+<polyline points="1920,2017 1960,2017" fill="none" stroke="#a61e4d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1970" y="2021.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">+5 V servo</text>
+<polyline points="2180,2017 2220,2017" fill="none" stroke="#f08c00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2230" y="2021.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">+3.3 V</text>
+<polyline points="2440,2017 2480,2017" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2490" y="2021.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">GND</text>
+<polyline points="1400,2043 1440,2043" fill="none" stroke="#1c7ed6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1450" y="2047.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">I2C SDA</text>
+<polyline points="1660,2043 1700,2043" fill="none" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1710" y="2047.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">I2C SCL</text>
+<polyline points="1920,2043 1960,2043" fill="none" stroke="#7048e8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1970" y="2047.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">SPI</text>
+<polyline points="2180,2043 2220,2043" fill="none" stroke="#c2255c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2230" y="2047.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">UART1 board link</text>
+<polyline points="2440,2043 2480,2043" fill="none" stroke="#5c940d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2490" y="2047.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">UART2 modem</text>
+<polyline points="1400,2069 1440,2069" fill="none" stroke="#b08900" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1450" y="2073.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">servo PWM</text>
+<polyline points="1660,2069 1700,2069" fill="none" stroke="#364fc7" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1710" y="2073.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">digital signal</text>
+<polyline points="1920,2069 1960,2069" fill="none" stroke="#1098ad" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1970" y="2073.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">ultrasonic echo</text>
+<rect x="1400" y="2091" width="40" height="18" rx="4" fill="#fff" stroke="#343a40" stroke-width="1.6"/>
+<text x="1450" y="2105" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">from the firmware (exact)</text>
+<rect x="1660" y="2091" width="40" height="18" rx="4" fill="#fff" stroke="#343a40" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1710" y="2105" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">typical part / value: confirm</text>
+<circle cx="1975" cy="2100" r="4.5" fill="#343a40"/>
+<text x="1987" y="2105" font-size="12.5" font-weight="400" text-anchor="start" fill="#212529">joined wires (crossing without a dot = not joined)</text>
+<text x="1400" y="2137" font-size="12" font-weight="400" text-anchor="start" fill="#868e96" font-style="italic">Generated from firmware/*/include/pins.h and config.h by tools/wiring/gen-wiring.mjs. Do not edit the SVG by hand: change pins.h, then re-run the generator.</text>
+<text x="1400" y="2159" font-size="12" font-weight="400" text-anchor="start" fill="#868e96" font-style="italic">* = vision-node pin marked CHECK ON BOARD in pins.h (verify with the bench_pins sketch before soldering).</text>
+</svg>

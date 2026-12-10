@@ -140,3 +140,19 @@ each section.
 - **Not changed in code:** Supabase Auth's leaked-password check (HaveIBeenPwned) is a dashboard
   setting on paid plans; device-key brute force is infeasible (256-bit keys), so the device API has no
   rate limit of its own.
+
+## Wiring diagram
+
+- **Generated from the pin maps.** `tools/wiring/gen-wiring.mjs` reads both `pins.h` and `config.h`
+  files and writes `docs/wiring/wiring-diagram.svg`. CI regenerates it and fails on any difference,
+  so the drawing cannot drift from the firmware. The PNG beside it is rendered from the SVG for
+  Word.
+- **Power and driver parts are typical, not prescribed.** The build brief kept power and wiring
+  design separate, so the battery, charge controller, bucks, MOSFETs, transistor, resistor values
+  and sensor models are drawn in dashed boxes as reasonable defaults: logic-level N-MOSFETs with
+  220 Ω / 10 kΩ gates, NPN buzzer driver with a 10 kΩ strap pull-down on GPIO12, 1 kΩ / 2 kΩ echo
+  dividers, NPN inductive sensor through a PC817 with 1.2 kΩ at 12 V, separate servo and logic bucks.
+  `docs/WIRING.md` lists each one to confirm.
+- **Pins drawn by function, not header order.** 38-pin DevKit and S3-CAM boards differ in header
+  layout between makers, so the drawing names GPIO numbers and leaves the physical position to the
+  silkscreen.

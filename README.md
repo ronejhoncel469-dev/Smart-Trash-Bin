@@ -26,7 +26,7 @@ see the points they earned (5 plastic or metal items = 1 point = ₱1).
 | `tools/device-sim` | pretends to be a bin against the web API |
 | `tools/uart-sim` | pretends to be one board on a USB-serial adapter |
 | `ml` | Edge Impulse model notes and retraining steps |
-| `docs` | `PROTOCOL.md` (UART + HTTP spec), `DECISIONS.md`, `BENCH_TESTS.md`, `TEST_RESULTS.md` |
+| `docs` | `PROTOCOL.md` (UART + HTTP spec), `WIRING.md` + `wiring/` (wiring diagram), `DECISIONS.md`, `BENCH_TESTS.md`, `TEST_RESULTS.md` |
 
 ---
 
@@ -70,7 +70,7 @@ reboot
 These are stored in the S3's NVS, never in the source code. `show` prints them
 with the key masked.
 
-Bench sketches for every module: see `docs/BENCH_TESTS.md`.
+Wiring diagram and pin tables: `docs/WIRING.md`. Bench sketches for every module: see `docs/BENCH_TESTS.md`.
 
 ## 3. Web app: local development
 
