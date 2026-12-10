@@ -36,6 +36,7 @@ async function checkDevice(req: Request, deviceId: string): Promise<{ store: Dev
 /** POST handler: parse JSON, validate, check the device key, run `fn`. */
 export function devicePost<S extends z.ZodType<{ device_id: string }>>(schema: S, fn: Handler<z.infer<S>>) {
   return async (req: Request): Promise<Response> => {
+    if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return json({ error: "too large" }, 413);
     const text = await req.text();
     if (text.length > MAX_BODY_BYTES) return json({ error: "too large" }, 413);
     let raw: unknown;

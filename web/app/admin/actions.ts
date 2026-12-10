@@ -93,9 +93,14 @@ export async function createStudent(_prev: ActionState, form: FormData): Promise
 export async function updateStudent(_prev: ActionState, form: FormData): Promise<ActionState> {
   await requireAdmin();
   const id = String(form.get("id"));
+  if (!z.uuid().safeParse(id).success) return { error: "Unknown student." };
   const parsed = studentSchema.omit({ password: true }).safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues.map((i) => i.message).join("; ") };
   const supabase = await createClient();
+  // Only student accounts are edited here (the password reset below uses the
+  // service role, so it must never reach an admin account).
+  const { data: target } = await supabase.from("profiles").select("role").eq("id", id).maybeSingle();
+  if (target?.role !== "student") return { error: "Unknown student." };
   const { error } = await supabase
     .from("profiles")
     .update({

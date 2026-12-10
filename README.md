@@ -143,7 +143,9 @@ CI (`.github/workflows/ci.yml`) runs all of these on every push.
    - **CLI:** `npx supabase login`, then `npx supabase link --project-ref <ref>` (the
      ref is in the project URL), then `npx supabase db push`.
    - **No CLI:** **SQL Editor** → **New query** → paste each file of
-     `supabase/migrations/` **in filename order** → **Run** each.
+     `supabase/migrations/` **in filename order** → **Run** each. Use a new query per
+     file and per later SQL snippet: if one statement in a query fails, nothing from
+     that query is saved.
 3. **Authentication → Sign In / Providers → Email**: keep Email enabled, turn
    **Allow new users to sign up** OFF (admins create the student accounts).
 4. **Authentication → Users → Add user → Create new user**: your admin e-mail and

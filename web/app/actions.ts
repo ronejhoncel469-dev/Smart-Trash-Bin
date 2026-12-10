@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { loginEmail } from "@/lib/env";
+import { safeNext } from "@/lib/safe-next";
 import { createClient } from "@/lib/supabase/server";
 
 export interface LoginState {
@@ -17,7 +18,7 @@ export async function signIn(_prev: LoginState, form: FormData): Promise<LoginSt
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email: loginEmail(id), password });
   if (error) return { error: "Wrong student number / e-mail or password." };
-  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/");
+  redirect(safeNext(next));
 }
 
 export async function signOut() {

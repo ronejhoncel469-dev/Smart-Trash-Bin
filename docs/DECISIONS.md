@@ -117,3 +117,26 @@ each section.
   (`s3cam`: `ei_stub`; `s3cam_stub`: `Image_Recognition_inferencing`).
 - **CI builds `s3cam_stub`**, so the build does not depend on the 24 MB model library. The real
   `s3cam` env is built locally.
+
+## Security review (2026-12-10)
+
+- **Card and points RPCs are closed to visitors who are not signed in.** Supabase grants EXECUTE on
+  new functions to `anon`, and `assign_card` / `mark_card_lost` only checked for an admin when
+  `auth.uid()` was set, so an anonymous API call skipped the check. Migration
+  `20261210000005_security.sql` revokes `anon`/PUBLIC and makes both functions accept only admins,
+  the service role, or a session without a JWT (`can_manage_cards()`); `supabase/tests/06_security.sql`
+  covers it. The same migration clears the Supabase advisor warnings (fixed `search_path`, trigger
+  functions not callable over the API, `(select auth.uid())` in policies, FK indexes).
+- **Post-login redirect** goes through `safeNext` (same-site paths only; `//host`, `/\host`,
+  absolute URLs and control characters fall back to `/`).
+- **CSV exports** prefix text cells that start with `= + - @` (tab, CR) with `'`, so a value sent by a
+  device cannot run as a spreadsheet formula. Numbers, negative numbers and `-` stay unchanged.
+- **Security headers** on every page (`next.config.ts`): no framing, nosniff, HSTS, strict referrer,
+  no camera/mic/location. No full script CSP: Next.js inline scripts would need nonces on every page.
+- **Admin student form** edits and resets passwords for student profiles only.
+- **Dependencies:** `npm audit` reports nothing. ESLint 10, TypeScript 7 and `@types/node` 26 are
+  newer majors; they stay pinned (`^9`, `^5`, `^22`) until `eslint-config-next` supports them and
+  Vercel's Node runtime moves past 22.
+- **Not changed in code:** Supabase Auth's leaked-password check (HaveIBeenPwned) is a dashboard
+  setting on paid plans; device-key brute force is infeasible (256-bit keys), so the device API has no
+  rate limit of its own.
